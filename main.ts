@@ -50,7 +50,7 @@ function onBatch(state: BarsState, batch: Batch): (BuyInput | SellInput)[] {
   // Any fill in this batch is one of our own orders: the guardrail trade
   // exists. (The harness's final flattening fill arrives with `done`, not
   // in a batch, and never counts as our trade.)
-  if (batch.fills.length > 0) traded = true;
+  if (batch.fills.some((f) => f.status === "filled")) traded = true;
 
   const bar = batch.bars.find((b) => b.symbol === SYMBOL);
   if (bar === undefined) return []; // no bar this minute: decide nothing
